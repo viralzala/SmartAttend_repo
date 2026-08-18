@@ -1,0 +1,11 @@
+C:\Users\viral\Downloads\SmartAttend_Deliverable_1B_EFCore_Database_Layer (1)\SmartAttend.Domain\bin\Debug\net8.0\SmartAttend.Domain.deps.json
+C:\Users\viral\Downloads\SmartAttend_Deliverable_1B_EFCore_Database_Layer (1)\SmartAttend.Domain\bin\Debug\net8.0\SmartAttend.Domain.dll
+C:\Users\viral\Downloads\SmartAttend_Deliverable_1B_EFCore_Database_Layer (1)\SmartAttend.Domain\bin\Debug\net8.0\SmartAttend.Domain.pdb
+C:\Users\viral\Downloads\SmartAttend_Deliverable_1B_EFCore_Database_Layer (1)\SmartAttend.Domain\obj\Debug\net8.0\SmartAttend.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\viral\Downloads\SmartAttend_Deliverable_1B_EFCore_Database_Layer (1)\SmartAttend.Domain\obj\Debug\net8.0\SmartAttend.Domain.AssemblyInfoInputs.cache
+C:\Users\viral\Downloads\SmartAttend_Deliverable_1B_EFCore_Database_Layer (1)\SmartAttend.Domain\obj\Debug\net8.0\SmartAttend.Domain.AssemblyInfo.cs
+C:\Users\viral\Downloads\SmartAttend_Deliverable_1B_EFCore_Database_Layer (1)\SmartAttend.Domain\obj\Debug\net8.0\SmartAttend.Domain.csproj.CoreCompileInputs.cache
+C:\Users\viral\Downloads\SmartAttend_Deliverable_1B_EFCore_Database_Layer (1)\SmartAttend.Domain\obj\Debug\net8.0\SmartAttend.Domain.dll
+C:\Users\viral\Downloads\SmartAttend_Deliverable_1B_EFCore_Database_Layer (1)\SmartAttend.Domain\obj\Debug\net8.0\refint\SmartAttend.Domain.dll
+C:\Users\viral\Downloads\SmartAttend_Deliverable_1B_EFCore_Database_Layer (1)\SmartAttend.Domain\obj\Debug\net8.0\SmartAttend.Domain.pdb
+C:\Users\viral\Downloads\SmartAttend_Deliverable_1B_EFCore_Database_Layer (1)\SmartAttend.Domain\obj\Debug\net8.0\ref\SmartAttend.Domain.dll

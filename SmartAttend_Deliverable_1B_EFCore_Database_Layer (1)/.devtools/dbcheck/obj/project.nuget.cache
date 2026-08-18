@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "dgSpecHash": "vgBZxWzwDeo=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\viral\\Downloads\\SmartAttend_Deliverable_1B_EFCore_Database_Layer (1)\\.devtools\\dbcheck\\DbCheck.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\viral\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\6.0.0\\microsoft.extensions.logging.abstractions.6.0.0.nupkg.sha512",
+    "C:\\Users\\viral\\.nuget\\packages\\npgsql\\7.0.6\\npgsql.7.0.6.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1603",
+      "level": "Warning",
+      "message": "DbCheck depends on Npgsql (>= 7.0.5) but Npgsql 7.0.5 was not found. Npgsql 7.0.6 was resolved instead.",
+      "projectPath": "C:\\Users\\viral\\Downloads\\SmartAttend_Deliverable_1B_EFCore_Database_Layer (1)\\.devtools\\dbcheck\\DbCheck.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\viral\\Downloads\\SmartAttend_Deliverable_1B_EFCore_Database_Layer (1)\\.devtools\\dbcheck\\DbCheck.csproj",
+      "libraryId": "Npgsql",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Npgsql' 7.0.6 has a known high severity vulnerability, https://github.com/advisories/GHSA-x9vc-6hfv-hg8c",
+      "projectPath": "C:\\Users\\viral\\Downloads\\SmartAttend_Deliverable_1B_EFCore_Database_Layer (1)\\.devtools\\dbcheck\\DbCheck.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\viral\\Downloads\\SmartAttend_Deliverable_1B_EFCore_Database_Layer (1)\\.devtools\\dbcheck\\DbCheck.csproj",
+      "libraryId": "Npgsql",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+using System;
+using Microsoft.EntityFrameworkCore.Migrations;
+
+#nullable disable
+
+namespace SmartAttend.Database.Migrations
+{
+    public partial class AddTenantAwareForeignKeys : Migration
+    {
+        protected override void Up(MigrationBuilder migrationBuilder)
+        {
+            // Create composite unique indexes (tenant_id, Id) for principal tables
+            migrationBuilder.CreateIndex(
+                name: "UX_branches_tenant_id_Id",
+                schema: "organization",
+                table: "branches",
+                columns: new[] { "tenant_id", "Id" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "UX_departments_tenant_id_Id",
+                schema: "organization",
+                table: "departments",
+                columns: new[] { "tenant_id", "Id" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "UX_designations_tenant_id_Id",
+                schema: "organization",
+                table: "designations",
+                columns: new[] { "tenant_id", "Id" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "UX_employees_tenant_id_Id",
+                schema: "organization",
+                table: "employees",
+                columns: new[] { "tenant_id", "Id" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "UX_devices_tenant_id_Id",
+                schema: "device",
+                table: "devices",
+                columns: new[] { "tenant_id", "Id" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "UX_liveness_sessions_tenant_id_Id",
+                schema: "biometric",
+                table: "liveness_sessions",
+                columns: new[] { "tenant_id", "Id" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "UX_locations_tenant_id_Id",
+                schema: "attendance",
+                table: "locations",
+                columns: new[] { "tenant_id", "Id" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "UX_geofences_tenant_id_Id",
+                schema: "attendance",
+                table: "geofences",
+                columns: new[] { "tenant_id", "Id" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "UX_payroll_groups_tenant_id_Id",
+                schema: "payroll",
+                table: "payroll_groups",
+                columns: new[] { "tenant_id", "Id" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "UX_salary_structures_tenant_id_Id",
+                schema: "payroll",
+                table: "salary_structures",
+                columns: new[] { "tenant_id", "Id" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "UX_payroll_runs_tenant_id_Id",
+                schema: "payroll",
+                table: "payroll_runs",
+                columns: new[] { "tenant_id", "Id" },
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "UX_employee_salary_structures_tenant_id_Id",
+                schema: "payroll",
+                table: "employee_salary_structures",
+                columns: new[] { "tenant_id", "Id" },
+                unique: true);
+
+            // Add composite foreign keys (dependent tenant_id + referenceId -> principal tenant_id + Id)
+            migrationBuilder.AddForeignKey(
+                name: "FK_departments_departments_tenant_parent",
+                schema: "organization",
+                table: "departments",
+                columns: new[] { "tenant_id", "ParentDepartmentId" },
+                principalSchema: "organization",
+                principalTable: "departments",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.Restrict);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_employees_branches_tenant",
+                schema: "organization",
+                table: "employees",
+                columns: new[] { "tenant_id", "BranchId" },
+                principalSchema: "organization",
+                principalTable: "branches",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.SetNull);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_employees_departments_tenant",
+                schema: "organization",
+                table: "employees",
+                columns: new[] { "tenant_id", "DepartmentId" },
+                principalSchema: "organization",
+                principalTable: "departments",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.SetNull);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_employees_designations_tenant",
+                schema: "organization",
+                table: "employees",
+                columns: new[] { "tenant_id", "DesignationId" },
+                principalSchema: "organization",
+                principalTable: "designations",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.SetNull);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_employees_manager_tenant",
+                schema: "organization",
+                table: "employees",
+                columns: new[] { "tenant_id", "ManagerId" },
+                principalSchema: "organization",
+                principalTable: "employees",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.SetNull);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_biometric_profiles_employees_tenant",
+                schema: "biometric",
+                table: "biometric_profiles",
+                columns: new[] { "tenant_id", "EmployeeId" },
+                principalSchema: "organization",
+                principalTable: "employees",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.Cascade);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_liveness_sessions_employees_tenant",
+                schema: "biometric",
+                table: "liveness_sessions",
+                columns: new[] { "tenant_id", "EmployeeId" },
+                principalSchema: "organization",
+                principalTable: "employees",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.Cascade);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_liveness_sessions_devices_tenant",
+                schema: "biometric",
+                table: "liveness_sessions",
+                columns: new[] { "tenant_id", "DeviceId" },
+                principalSchema: "device",
+                principalTable: "devices",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.SetNull);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_locations_branches_tenant",
+                schema: "attendance",
+                table: "locations",
+                columns: new[] { "tenant_id", "BranchId" },
+                principalSchema: "organization",
+                principalTable: "branches",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.SetNull);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_geofences_locations_tenant",
+                schema: "attendance",
+                table: "geofences",
+                columns: new[] { "tenant_id", "LocationId" },
+                principalSchema: "attendance",
+                principalTable: "locations",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.Cascade);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_attendance_events_employees_tenant",
+                schema: "attendance",
+                table: "attendance_events",
+                columns: new[] { "tenant_id", "EmployeeId" },
+                principalSchema: "organization",
+                principalTable: "employees",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.Restrict);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_attendance_events_devices_tenant",
+                schema: "attendance",
+                table: "attendance_events",
+                columns: new[] { "tenant_id", "DeviceId" },
+                principalSchema: "device",
+                principalTable: "devices",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.SetNull);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_attendance_events_locations_tenant",
+                schema: "attendance",
+                table: "attendance_events",
+                columns: new[] { "tenant_id", "LocationId" },
+                principalSchema: "attendance",
+                principalTable: "locations",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.SetNull);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_attendance_events_geofences_tenant",
+                schema: "attendance",
+                table: "attendance_events",
+                columns: new[] { "tenant_id", "GeofenceId" },
+                principalSchema: "attendance",
+                principalTable: "geofences",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.SetNull);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_attendance_events_liveness_sessions_tenant",
+                schema: "attendance",
+                table: "attendance_events",
+                columns: new[] { "tenant_id", "LivenessSessionId" },
+                principalSchema: "biometric",
+                principalTable: "liveness_sessions",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.SetNull);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_daily_attendances_employees_tenant",
+                schema: "attendance",
+                table: "daily_attendances",
+                columns: new[] { "tenant_id", "EmployeeId" },
+                principalSchema: "organization",
+                principalTable: "employees",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.Restrict);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_employee_salary_structures_employees_tenant",
+                schema: "payroll",
+                table: "employee_salary_structures",
+                columns: new[] { "tenant_id", "EmployeeId" },
+                principalSchema: "organization",
+                principalTable: "employees",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.Cascade);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_employee_salary_structures_salary_structures_tenant",
+                schema: "payroll",
+                table: "employee_salary_structures",
+                columns: new[] { "tenant_id", "SalaryStructureId" },
+                principalSchema: "payroll",
+                principalTable: "salary_structures",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.Restrict);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_payroll_runs_payroll_groups_tenant",
+                schema: "payroll",
+                table: "payroll_runs",
+                columns: new[] { "tenant_id", "PayrollGroupId" },
+                principalSchema: "payroll",
+                principalTable: "payroll_groups",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.Restrict);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_payroll_entries_payroll_runs_tenant",
+                schema: "payroll",
+                table: "payroll_entries",
+                columns: new[] { "tenant_id", "PayrollRunId" },
+                principalSchema: "payroll",
+                principalTable: "payroll_runs",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.Restrict);
+
+            migrationBuilder.AddForeignKey(
+                name: "FK_payroll_entries_employees_tenant",
+                schema: "payroll",
+                table: "payroll_entries",
+                columns: new[] { "tenant_id", "EmployeeId" },
+                principalSchema: "organization",
+                principalTable: "employees",
+                principalColumns: new[] { "tenant_id", "Id" },
+                onDelete: ReferentialAction.Restrict);
+        }
+
+        protected override void Down(MigrationBuilder migrationBuilder)
+        {
+            // Drop composite foreign keys
+            migrationBuilder.DropForeignKey(name: "FK_payroll_entries_employees_tenant", schema: "payroll", table: "payroll_entries");
+            migrationBuilder.DropForeignKey(name: "FK_payroll_entries_payroll_runs_tenant", schema: "payroll", table: "payroll_entries");
+            migrationBuilder.DropForeignKey(name: "FK_payroll_runs_payroll_groups_tenant", schema: "payroll", table: "payroll_runs");
+            migrationBuilder.DropForeignKey(name: "FK_employee_salary_structures_salary_structures_tenant", schema: "payroll", table: "employee_salary_structures");
+            migrationBuilder.DropForeignKey(name: "FK_employee_salary_structures_employees_tenant", schema: "payroll", table: "employee_salary_structures");
+            migrationBuilder.DropForeignKey(name: "FK_daily_attendances_employees_tenant", schema: "attendance", table: "daily_attendances");
+            migrationBuilder.DropForeignKey(name: "FK_attendance_events_liveness_sessions_tenant", schema: "attendance", table: "attendance_events");
+            migrationBuilder.DropForeignKey(name: "FK_attendance_events_geofences_tenant", schema: "attendance", table: "attendance_events");
+            migrationBuilder.DropForeignKey(name: "FK_attendance_events_locations_tenant", schema: "attendance", table: "attendance_events");
+            migrationBuilder.DropForeignKey(name: "FK_attendance_events_devices_tenant", schema: "attendance", table: "attendance_events");
+            migrationBuilder.DropForeignKey(name: "FK_attendance_events_employees_tenant", schema: "attendance", table: "attendance_events");
+            migrationBuilder.DropForeignKey(name: "FK_geofences_locations_tenant", schema: "attendance", table: "geofences");
+            migrationBuilder.DropForeignKey(name: "FK_locations_branches_tenant", schema: "attendance", table: "locations");
+            migrationBuilder.DropForeignKey(name: "FK_liveness_sessions_devices_tenant", schema: "biometric", table: "liveness_sessions");
+            migrationBuilder.DropForeignKey(name: "FK_liveness_sessions_employees_tenant", schema: "biometric", table: "liveness_sessions");
+            migrationBuilder.DropForeignKey(name: "FK_biometric_profiles_employees_tenant", schema: "biometric", table: "biometric_profiles");
+            migrationBuilder.DropForeignKey(name: "FK_employees_manager_tenant", schema: "organization", table: "employees");
+            migrationBuilder.DropForeignKey(name: "FK_employees_designations_tenant", schema: "organization", table: "employees");
+            migrationBuilder.DropForeignKey(name: "FK_employees_departments_tenant", schema: "organization", table: "employees");
+            migrationBuilder.DropForeignKey(name: "FK_employees_branches_tenant", schema: "organization", table: "employees");
+            migrationBuilder.DropForeignKey(name: "FK_departments_departments_tenant_parent", schema: "organization", table: "departments");
+
+            // Drop composite unique indexes
+            migrationBuilder.DropIndex(name: "UX_employee_salary_structures_tenant_id_Id", schema: "payroll", table: "employee_salary_structures");
+            migrationBuilder.DropIndex(name: "UX_payroll_runs_tenant_id_Id", schema: "payroll", table: "payroll_runs");
+            migrationBuilder.DropIndex(name: "UX_salary_structures_tenant_id_Id", schema: "payroll", table: "salary_structures");
+            migrationBuilder.DropIndex(name: "UX_payroll_groups_tenant_id_Id", schema: "payroll", table: "payroll_groups");
+            migrationBuilder.DropIndex(name: "UX_geofences_tenant_id_Id", schema: "attendance", table: "geofences");
+            migrationBuilder.DropIndex(name: "UX_locations_tenant_id_Id", schema: "attendance", table: "locations");
+            migrationBuilder.DropIndex(name: "UX_liveness_sessions_tenant_id_Id", schema: "biometric", table: "liveness_sessions");
+            migrationBuilder.DropIndex(name: "UX_devices_tenant_id_Id", schema: "device", table: "devices");
+            migrationBuilder.DropIndex(name: "UX_employees_tenant_id_Id", schema: "organization", table: "employees");
+            migrationBuilder.DropIndex(name: "UX_designations_tenant_id_Id", schema: "organization", table: "designations");
+            migrationBuilder.DropIndex(name: "UX_departments_tenant_id_Id", schema: "organization", table: "departments");
+            migrationBuilder.DropIndex(name: "UX_branches_tenant_id_Id", schema: "organization", table: "branches");
+        }
+    }
+}
